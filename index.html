@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thu'um Digital | Apuntes, Guías y Videos</title>
+  <meta name="description" content="Catálogo de apuntes universitarios, ejercicios resueltos y videos de ingeniería por Thu'um Digital." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #283548;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --border: #334155;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 48px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+
+    .hero-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface);
+      border-color: var(--muted);
+    }
+
+    /* Secciones */
+    section {
+      padding: 42px 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Grid de Apuntes */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--success);
+      font-size: 1.05rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    /* Videos */
+    .video-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Cómo comprar / Contacto */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.9rem;
+      }
+      .video-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO PRINCIPAL -->
+  <header>
+    <div class="container">
+      <span class="badge">Ingeniería · Apuntes · Ejercicios Resueltos</span>
+      <h1>Thu'um Digital</h1>
+      <p class="subtitle">
+        Resúmenes claros, formularios y ejercicios paso a paso para pasar tus ramos sin perder horas descifrando materia.
+      </p>
+      <div class="hero-links">
+        <a href="#catalogo" class="btn btn-primary">Ver Apuntes</a>
+        <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener" class="btn btn-outline">Canal de YouTube</a>
+        <a href="mailto:elthuumdigital.cl@gmail.com" class="btn btn-outline">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATÁLOGO DE APUNTES -->
+  <section id="catalogo">
+    <div class="container">
+      <h2 class="section-title">Catálogo de Material</h2>
+      <p class="section-desc">Filtra por ramo, revisa la muestra gratuita o solicita el pack completo.</p>
+
+      <!-- Botones de filtro -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="filtrar('todos', this)">Todos</button>
+        <button class="filter-btn" onclick="filtrar('potencia', this)">Electrónica de Potencia</button>
+        <button class="filter-btn" onclick="filtrar('modulacion', this)">Modulación Lineal</button>
+        <button class="filter-btn" onclick="filtrar('otros', this)">Formularios / Packs</button>
+      </div>
+
+      <!-- Tarjetas de productos -->
+      <div class="grid" id="grid-productos">
+
+        <!-- Producto 1 -->
+        <article class="card" data-cat="potencia">
+          <div>
+            <div class="card-tag">Electrónica de Potencia</div>
+            <h3>Análisis de Ejercicios Resueltos</h3>
+            <p>Desarrollo paso a paso de rectificadores, convertidores y análisis de ondas con explicaciones claras.</p>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>PDF Completo</span>
+              <span class="price">$3.000 CLP</span>
+            </div>
+            <div class="card-actions">
+              <!-- Cambia el # por tu enlace de Wuolah / StuDocu / Google Drive -->
+              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
+              <!-- Cambia el enlace por tu Payhip, link de pago o mailto -->
+              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Apunte%20Electronica%20de%20Potencia" class="btn btn-primary">Obtener</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 2 -->
+        <article class="card" data-cat="potencia">
+          <div>
+            <div class="card-tag">Electrónica de Potencia</div>
+            <h3>Resumen + Formulario Unidad 1</h3>
+            <p>Síntesis directa de ecuaciones clave, topologías y criterios de diseño listos para estudiar.</p>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>PDF Resumen</span>
+              <span class="price">$2.000 CLP</span>
+            </div>
+            <div class="card-actions">
+              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
+              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Formulario%20Potencia" class="btn btn-primary">Obtener</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 3 -->
+        <article class="card" data-cat="modulacion">
+          <div>
+            <div class="card-tag">Modulación Lineal</div>
+            <h3>Guía AM, DSB-SC y SSB</h3>
+            <p>Conceptos esenciales, espectros en frecuencia, índice de modulación y ejercicios típicos de certamen.</p>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>PDF Completo</span>
+              <span class="price">$2.500 CLP</span>
+            </div>
+            <div class="card-actions">
+              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
+              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Guia%20Modulacion%20Lineal" class="btn btn-primary">Obtener</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 4 (Ejemplo gratuito / gancho) -->
+        <article class="card" data-cat="otros">
+          <div>
+            <div class="card-tag">Recurso Gratuito</div>
+            <h3>Formulario Base de Estudio</h3>
+            <p>Material de apoyo gratuito para que conozcas el formato y calidad de los apuntes de Thu'um Digital.</p>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>Descarga libre</span>
+              <span class="price">Gratis</span>
+            </div>
+            <div class="card-actions">
+              <a href="#" class="btn btn-primary" target="_blank" rel="noopener">Descargar</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN YOUTUBE -->
+  <section id="videos">
+    <div class="container">
+      <div class="video-box">
+        <div>
+          <span class="badge">YouTube · @thuumdigital</span>
+          <h2 class="section-title">Aprende con videos cortos y directos</h2>
+          <p class="section-desc">
+            Complementa los apuntes con explicaciones paso a paso en video. Reemplaza el video de ejemplo por el enlace de uno de tus videos reales.
+          </p>
+          <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener" class="btn btn-primary">
+            Ir al canal de YouTube
+          </a>
+        </div>
+        <div class="video-wrapper">
+          <!-- Reemplaza VIDEO_ID por el ID real de tu video de YouTube (lo que va después de v= ) -->
+          <iframe 
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+            title="Video de Thu'um Digital" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO OBTENER EL MATERIAL -->
+  <section id="como-funciona">
+    <div class="container">
+      <h2 class="section-title">¿Cómo adquirir un apunte completo?</h2>
+      <p class="section-desc">Proceso rápido y directo.</p>
+
+      <div class="steps">
+        <div class="step-card">
+          <span class="step-num">01 · Elige</span>
+          <h3>Selecciona tu ramo</h3>
+          <p>Revisa la muestra gratuita o escoge el apunte o pack que necesitas para tu certamen.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02 · Solicita</span>
+          <h3>Escríbenos o paga</h3>
+          <p>Haz clic en "Obtener" para ir al enlace de pago o enviar un correo directo.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03 · Descarga</span>
+          <h3>Recibe tu PDF</h3>
+          <p>Te enviamos el archivo completo en alta calidad listo para imprimir o leer en tablet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Thu'um Digital</strong> · Contacto: 
+        <a href="mailto:elthuumdigital.cl@gmail.com">elthuumdigital.cl@gmail.com</a> · 
+        <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener">@thuumdigital</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- JS simple para filtrar tarjetas -->
+  <script>
+    function filtrar(categoria, boton) {
+      const botones = document.querySelectorAll('.filter-btn');
+      botones.forEach(b => b.classList.remove('active'));
+      boton.classList.add('active');
+
+      const tarjetas = document.querySelectorAll('.card');
+      tarjetas.forEach(card => {
+        if (categoria === 'todos' || card.dataset.cat === categoria) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thu'um Digital | Apuntes, Guías y Videos</title>
+  <meta name="description" content="Catálogo de apuntes universitarios, ejercicios resueltos y videos de ingeniería por Thu'um Digital." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #283548;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --border: #334155;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 48px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+
+    .hero-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface);
+      border-color: var(--muted);
+    }
+
+    /* Secciones */
+    section {
+      padding: 42px 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Grid de Apuntes */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--success);
+      font-size: 1.05rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    /* Videos */
+    .video-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Cómo comprar / Contacto */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.9rem;
+      }
+      .video-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO PRINCIPAL -->
+  <header>
+    <div class="container">
+      <span class="badge">Ingeniería · Apuntes · Ejercicios Resueltos</span>
+      <h1>Thu'um Digital</h1>
+      <p class="subtitle">
+        Resúmenes claros, formularios y ejercicios paso a paso para pasar tus ramos sin perder horas descifrando materia.
+      </p>
+      <div class="hero-links">
+        <a href="#catalogo" class="btn btn-primary">Ver Apuntes</a>
+        <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener" class="btn btn-outline">Canal de YouTube</a>
+        <a href="mailto:elthuumdigital.cl@gmail.com" class="btn btn-outline">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATÁLOGO DE APUNTES -->
+  <section id="catalogo">
+    <div class="container">
+      <h2 class="section-title">Catálogo de Material</h2>
+      <p class="section-desc">Filtra por ramo, revisa la muestra gratuita o solicita el pack completo.</p>
+
+      <!-- Botones de filtro -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="filtrar('todos', this)">Todos</button>
+        <button class="filter-btn" onclick="filtrar('potencia', this)">Electrónica de Potencia</button>
+        <button class="filter-btn" onclick="filtrar('modulacion', this)">Modulación Lineal</button>
+        <button class="filter-btn" onclick="filtrar('otros', this)">Formularios / Packs</button>
+      </div>
+
+      <!-- Tarjetas de productos -->
+      <div class="grid" id="grid-productos">
+
+        <!-- Producto 1 -->
+        <article class="card" data-cat="potencia">
+          <div>
+            <div class="card-tag">Electrónica de Potencia</div>
+            <h3>Análisis de Ejercicios Resueltos</h3>
+            <p>Desarrollo paso a paso de rectificadores, convertidores y análisis de ondas con explicaciones claras.</p>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>PDF Completo</span>
+              <span class="price">$3.000 CLP</span>
+            </div>
+            <div class="card-actions">
+              <!-- Cambia el # por tu enlace de Wuolah / StuDocu / Google Drive -->
+              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
+              <!-- Cambia el enlace por tu Payhip, link de pago o mailto -->
+              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Apunte%20Electronica%20de%20Potencia" class="btn btn-primary">Obtener</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 2 -->
+        <article class="card" data-cat="potencia">
+          <div>
+            <div class="card-tag">Electrónica de Potencia</div>
+            <h3>Resumen + Formulario Unidad 1</h3>
+            <p>Síntesis directa de ecuaciones clave, topologías y criterios de diseño listos para estudiar.</p>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>PDF Resumen</span>
+              <span class="price">$2.000 CLP</span>
+            </div>
+            <div class="card-actions">
+              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
+              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Formulario%20Potencia" class="btn btn-primary">Obtener</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 3 -->
+        <article class="card" data-cat="modulacion">
+          <div>
+            <div class="card-tag">Modulación Lineal</div>
+            <h3>Guía AM, DSB-SC y SSB</h3>
+            <p>Conceptos esenciales, espectros en frecuencia, índice de modulación y ejercicios típicos de certamen.</p>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>PDF Completo</span>
+              <span class="price">$2.500 CLP</span>
+            </div>
+            <div class="card-actions">
+              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
+              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Guia%20Modulacion%20Lineal" class="btn btn-primary">Obtener</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 4 (Ejemplo gratuito / gancho) -->
+        <article class="card" data-cat="otros">
+          <div>
+            <div class="card-tag">Recurso Gratuito</div>
+            <h3>Formulario Base de Estudio</h3>
+            <p>Material de apoyo gratuito para que conozcas el formato y calidad de los apuntes de Thu'um Digital.</p>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>Descarga libre</span>
+              <span class="price">Gratis</span>
+            </div>
+            <div class="card-actions">
+              <a href="#" class="btn btn-primary" target="_blank" rel="noopener">Descargar</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN YOUTUBE -->
+  <section id="videos">
+    <div class="container">
+      <div class="video-box">
+        <div>
+          <span class="badge">YouTube · @thuumdigital</span>
+          <h2 class="section-title">Aprende con videos cortos y directos</h2>
+          <p class="section-desc">
+            Complementa los apuntes con explicaciones paso a paso en video. Reemplaza el video de ejemplo por el enlace de uno de tus videos reales.
+          </p>
+          <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener" class="btn btn-primary">
+            Ir al canal de YouTube
+          </a>
+        </div>
+        <div class="video-wrapper">
+          <!-- Reemplaza VIDEO_ID por el ID real de tu video de YouTube (lo que va después de v= ) -->
+          <iframe 
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+            title="Video de Thu'um Digital" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO OBTENER EL MATERIAL -->
+  <section id="como-funciona">
+    <div class="container">
+      <h2 class="section-title">¿Cómo adquirir un apunte completo?</h2>
+      <p class="section-desc">Proceso rápido y directo.</p>
+
+      <div class="steps">
+        <div class="step-card">
+          <span class="step-num">01 · Elige</span>
+          <h3>Selecciona tu ramo</h3>
+          <p>Revisa la muestra gratuita o escoge el apunte o pack que necesitas para tu certamen.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02 · Solicita</span>
+          <h3>Escríbenos o paga</h3>
+          <p>Haz clic en "Obtener" para ir al enlace de pago o enviar un correo directo.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03 · Descarga</span>
+          <h3>Recibe tu PDF</h3>
+          <p>Te enviamos el archivo completo en alta calidad listo para imprimir o leer en tablet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Thu'um Digital</strong> · Contacto: 
+        <a href="mailto:elthuumdigital.cl@gmail.com">elthuumdigital.cl@gmail.com</a> · 
+        <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener">@thuumdigital</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- JS simple para filtrar tarjetas -->
+  <script>
+    function filtrar(categoria, boton) {
+      const botones = document.querySelectorAll('.filter-btn');
+      botones.forEach(b => b.classList.remove('active'));
+      boton.classList.add('active');
+
+      const tarjetas = document.querySelectorAll('.card');
+      tarjetas.forEach(card => {
+        if (categoria === 'todos' || card.dataset.cat === categoria) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
