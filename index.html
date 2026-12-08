@@ -252,6 +252,9 @@
       padding: 28px;
       box-shadow: var(--shadow);
     }
+    .about.about-sun {
+      border-top: 6px solid var(--sun);
+    }
     .about-head {
       display: flex;
       flex-wrap: wrap;
@@ -552,6 +555,100 @@
       .logo-box { height: 62px; min-width: 62px; }
       .search { max-width: none; width: 100%; }
     }
+
+  /* ===== Sección "La idea detrás de Thu'um Digital" ===== */
+    .story-section {
+      padding-bottom: 10px;
+    }
+    .story {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 8px solid var(--sun);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .story-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #6b4c00;
+      background: #f8f2dc;
+      border: 1px solid rgba(255, 183, 3, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .story-main h2 {
+      margin-bottom: 10px;
+    }
+    .story-main p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .story-main strong {
+      color: var(--navy);
+    }
+    .story-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .story-pillars span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .story-aside {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--slate) 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .story-aside-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .story-quote {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #f8fafc;
+      border-left: 3px solid var(--sun);
+      padding-left: 14px;
+    }
+    .story-sign {
+      font-size: 0.84rem;
+      color: #b6dce8;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    @media (max-width: 760px) {
+      .story {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -599,7 +696,7 @@
 
         <div>
           <h1>Thu'um <span>Digital</span></h1>
-          <p class="slogan">Dale voz a lo que aprendes: crea, comparte y avanza.</p>
+          <p class="slogan">El poder de entender y compartir.</p>
         </div>
       </div>
 
@@ -625,27 +722,61 @@
   </nav>
 
   <main>
-    <!-- ==================== DESCRIPCIÓN GENERAL ==================== -->
+    <!-- ==================== Vision y creaccion de todo esto  ==================== -->
+<!-- ==================== POR QUÉ NACE THU'UM DIGITAL ==================== -->
+    <section class="story-section">
+      <div class="container">
+        <div class="about about-sun">
+          <!-- [EDITAR-TEXTO] Historia del proyecto -->
+          <div class="about-head">
+            <h2>La idea detrás de Thu'um Digital</h2>
+            <p>
+              <strong>Thu'um Digital</strong> nace para darle sentido a todo lo que he ido guardando
+              y estudiando <strong>Ingeniería Electrónica</strong>, y de aportar material bien hecho
+              donde muchas veces se hacen cosas a medias o poco claras. La idea es simple: hacer que
+              estudiar sea más claro y llevadero para todos, sin perder el rigor técnico.
+            </p>
+            <p>
+              Si algún apunte te sirvió, tienes una sugerencia o encontraste algo que se pueda mejorar, cualquier comentario o reseña me ayuda un montón. También puedes apoyarme compartiendo el material, suscribiéndote a <strong>@ThuumDigital</strong> en YouTube y siguiéndome en mis redes para ver más apuntes y explicaciones.
+            </p>
+            <div class="story-pillars">
+              <span>🎓 Hecho desde la experiencia universitaria</span>
+              <span>🔧 Ingeniería en Electrónica</span>
+              <span>✓ Bien definido</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== Descripcion apuntes ==================== -->
     <section>
       <div class="container">
         <div class="about">
           <!-- [EDITAR-TEXTO] -->
           <div class="about-head">
-            <h2>Apuntes de ingeniería, claros y al grano</h2>
+            <h2>Apuntes por unidad · Materia completa y seccionada</h2>
             <span class="badge-info">Catálogo Oficial · Thu'um Digital</span>
           </div>
           <p>
-            En <strong>Thu'um Digital</strong> encontrarás formularios maestros, resúmenes por unidad
-            y ejercicios resueltos paso a paso, pensados para ayudarte a estudiar rápido y llegar con
-            seguridad a tus certámenes. Todo el catálogo está organizado por <strong>asignatura y unidad</strong>,
-            con etiquetas internas para que encuentres lo que necesitas en segundos.
+            Cada ramo está seccionado por unidad, contiene materia y ejercicios, para que estudies justo lo que necesitas sin perderte en apuntes eternos ni a medias. Cada unidad va explicada a fondo, con desarrollos claros, tips y puntos clave para erradicar dudas.
           </p>
           <div class="features">
-            <div class="feature"><strong>📄 Formato PDF limpio</strong>Diagramas nítidos, tablas y cajas de análisis listas para tablet o imprimir.</div>
-            <div class="feature"><strong>🗂️ Asignatura → Unidad</strong>Encuentra cada guía ordenada exactamente como ves el ramo en clases.</div>
-            <div class="feature"><strong>🔎 Búsqueda por etiquetas</strong>Filtra por tema, componente o ecuación desde la barra superior.</div>
-            <div class="feature"><strong>📬 Entrega directa</strong>Verificas tu apunte, transfieres y te lo envío directo a tu correo.</div>
+            <div class="feature"><strong>📄 Formato PDF limpio</strong>Diagramas nítidos, tablas y analisis en la mayor calidad posible.</div>
+            <div class="feature"><strong>🗂️ Asignatura → Unidad</strong>Todo ordenado según la estructura del ramo, con etiquetas para ubicar temas o fórmulas rápido.</div>
+            <div class="feature"><strong>🔎 Búsqueda</strong>Encuentra tu tema a estudiar rapidamente.</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 3: CÓMO OBTENER ==================== -->
+    <section id="como-funciona">
+      <div class="container">
+        <h2>¿Cómo obtener un apunte?</h2>
+        <div class="steps">
+          <div class="step-card"><h3>1. Elige tu apunte</h3><p>Filtra por asignatura o usa el buscador y presiona "Obtener apunte".</p></div>
+          <div class="step-card"><h3>2. Verifica y transfiere</h3><p>Envía tu solicitud con tu nombre y correo; te respondo con los datos de transferencia y luego realizas el pago.</p></div>
+          <div class="step-card"><h3>3. Recibe tu PDF</h3><p>Al confirmar tu transferencia, te envío el PDF de la unidad directamente a tu correo.</p></div>
         </div>
       </div>
     </section>
@@ -661,38 +792,12 @@
       </div>
     </section>
 
-    <!-- ==================== SECCIÓN 2: VIDEOS ==================== -->
-    <section id="videos">
-      <div class="container">
-        <div class="video-box">
-          <div>
-            <h2>Aprende con videos cortos y directos</h2>
-            <p class="section-desc">Complementa los PDF con explicaciones paso a paso y resolución de ejercicios en mi canal de YouTube.</p>
-            <a href="https://www.youtube.com/@ThuumDigital" target="_blank" rel="noopener" class="btn btn-sun">Ir a @ThuumDigital</a>
-          </div>
-          <div id="video" hidden></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECCIÓN 3: CÓMO OBTENER ==================== -->
-    <section id="como-funciona">
-      <div class="container">
-        <h2>¿Cómo obtener un apunte?</h2>
-        <p class="section-desc">Tres pasos simples y sin rodeos.</p>
-        <div class="steps">
-          <div class="step-card"><h3>1. Elige tu apunte</h3><p>Filtra por asignatura o usa el buscador y presiona "Obtener apunte".</p></div>
-          <div class="step-card"><h3>2. Verifica y transfiere</h3><p>Ingresa tu nombre y correo, revisa que sea el archivo correcto, transfiere y envía el correo con tu comprobante.</p></div>
-          <div class="step-card"><h3>3. Recibe tu PDF</h3><p>Confirmo tu transferencia y adjunto el apunte completo directo a tu correo.</p></div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="container">
       <strong>Thu'um Digital</strong> · Contacto:
-      <a href="mailto:elthuumdigital.cl@gmail.com">elthuumdigital.cl@gmail.com</a>
+      <a id="correo-footer" href="#"></a>
     </div>
   </footer>
 
@@ -728,25 +833,25 @@
         <button type="submit" class="btn btn-blue" value="gmail">Usar Gmail web</button>
         <button type="submit" class="btn btn-outline" value="copiar">Copiar mensaje</button>
       </div>
-      <p class="note" id="aviso" aria-live="polite">Se abrirá el mensaje ya escrito. Solo debes adjuntar tu comprobante y presionar "Enviar".</p>
+      <p class="note" id="aviso" aria-live="polite"></p>
     </form>
   </dialog>
 
   <script>
     /* ==================================================================
-       [EDITAR-DATOS] Correo y datos de transferencia
-       Reemplaza los textos "COMPLETAR". Mientras queden así, la página
-       NO muestra datos bancarios y avisa que se enviarán por correo.
-       OJO: lo que pongas aquí lo puede ver cualquier visitante.
+       [EDITAR-DATOS] Correo centralizado y datos de transferencia
+       Cambia CONTACT_EMAIL aquí y se actualizará en toda la página.
+       Reemplaza los textos "COMPLETAR" cuando quieras mostrar tus datos
+       bancarios directo en la ventana. Mientras queden así, se enviarán por correo.
     ================================================================== */
-    const CORREO = "elthuumdigital.cl@gmail.com";
+    const CONTACT_EMAIL = "elthuumdigital.cl@gmail.com";
     const BANCO = {
       "Titular": "COMPLETAR",
       "RUT": "COMPLETAR",
       "Banco": "COMPLETAR",
       "Tipo de cuenta": "COMPLETAR",
       "N° de cuenta": "COMPLETAR",
-      "Correo": CORREO
+      "Correo": CONTACT_EMAIL
     };
 
     /* ==================================================================
@@ -1022,19 +1127,17 @@
         crear("strong", "", apunte.titulo),
         crear("div", "", apunte.asignatura + " · " + apunte.unidad),
         crear("div", "price", precioTexto(apunte.precio)),
-        crear("div", "summary-dest", "Se enviará a: " + CORREO)
+        crear("div", "summary-dest", "Se solicitará a: " + CONTACT_EMAIL)
       );
       $("transferencia").hidden = apunte.precio === 0;
-      $("aviso").textContent = apunte.precio === 0
-        ? 'Se abrirá el mensaje ya escrito hacia ' + CORREO + '. Solo debes presionar "Enviar".'
-        : 'Realiza la transferencia, adjunta el comprobante al correo hacia ' + CORREO + ' y presiona "Enviar".';
+      $("aviso").textContent = "";
       $("ventana").showModal();
     }
 
     function pintarBanco() {
       const caja = $("datos-banco");
       if (!bancoListo) {
-        caja.textContent = "Envía tu solicitud y te responderé con los datos de transferencia.";
+        caja.textContent = "Envía el correo con tu solicitud, espera mi respuesta con los datos de transferencia y luego responde adjuntando tu comprobante.";
         $("copiar-banco").hidden = true;
         return;
       }
@@ -1053,40 +1156,38 @@
     $("form-solicitud").addEventListener("submit", e => {
       e.preventDefault();
       const gratis = seleccionado.precio === 0;
-      const asunto = "Quiero obtener un apunte: " + seleccionado.titulo;
+      const asunto = "Solicitud de apunte: " + seleccionado.titulo;
       const cuerpo = [
-        "Hola Thu'um Digital, quiero obtener un apunte.",
+        "Hola, quiero solicitar el siguiente apunte de Thu'um Digital:",
         "",
-        "Nombre: " + $("nombre").value.trim(),
-        "Correo: " + $("correo").value.trim(),
-        "",
-        "Apunte seleccionado: " + seleccionado.titulo,
-        "Asignatura: " + seleccionado.asignatura,
-        "Unidad: " + seleccionado.unidad,
-        "Valor: " + precioTexto(seleccionado.precio),
+        "- Apunte: " + seleccionado.titulo,
+        "- Asignatura / Unidad: " + seleccionado.asignatura + " · " + seleccionado.unidad,
+        "- Valor: " + precioTexto(seleccionado.precio),
+        "- Mi nombre: " + $("nombre").value.trim(),
+        "- Mi correo para recibir el PDF: " + $("correo").value.trim(),
         "",
         gratis
           ? "Quedo atento/a al archivo. ¡Gracias!"
           : bancoListo
-            ? "Adjunto mi comprobante de transferencia para recibir el PDF."
-            : "Quedo atento/a a los datos de transferencia para realizar el pago."
+            ? "Adjunto mi comprobante de transferencia para recibir el PDF. ¡Gracias!"
+            : "Quedo atento/a a los datos de transferencia para realizar el pago y enviar el comprobante. ¡Gracias!"
       ].join("\n");
 
       const via = e.submitter ? e.submitter.value : "mail";
       const q = encodeURIComponent;
       if (via === "gmail") {
         window.open(
-          "https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=" + q(CORREO) + "&su=" + q(asunto) + "&body=" + q(cuerpo),
+          "https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=" + q(CONTACT_EMAIL) + "&su=" + q(asunto) + "&body=" + q(cuerpo),
           "_blank",
           "noopener"
         );
       } else if (via === "copiar") {
         copiar(
-          "Para: " + CORREO + "\nAsunto: " + asunto + "\n\n" + cuerpo,
-          "Mensaje copiado. Pégalo en tu correo y envíalo a " + CORREO + "."
+          "Para: " + CONTACT_EMAIL + "\nAsunto: " + asunto + "\n\n" + cuerpo,
+          "Mensaje copiado. Pégalo en tu correo y envíalo."
         );
       } else {
-        window.location.href = "mailto:" + CORREO + "?subject=" + q(asunto) + "&body=" + q(cuerpo);
+        window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + q(asunto) + "&body=" + q(cuerpo);
       }
     });
 
@@ -1104,6 +1205,8 @@
     }
 
     /* ----- Inicialización ----- */
+    $("correo-footer").href = "mailto:" + CONTACT_EMAIL;
+    $("correo-footer").textContent = CONTACT_EMAIL;
     pintarEnlaces("redes", REDES);
     pintarEnlaces("plataformas", PLATAFORMAS);
     pintarFiltros();
