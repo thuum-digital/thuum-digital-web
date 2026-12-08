@@ -5,1011 +5,1110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thu'um Digital | Apuntes, Guías y Videos</title>
   <meta name="description" content="Catálogo de apuntes universitarios, ejercicios resueltos y videos de ingeniería por Thu'um Digital." />
+
+  <!--
+    ================= GUÍA RÁPIDA PARA MODIFICAR =================
+    Busca estas marcas (Ctrl + F):
+      [EDITAR-COLORES]   Colores de la página (ambientados al logo)
+      [EDITAR-LOGO]      Logo, nombre y slogan
+      [EDITAR-TEXTO]     Descripción general y formato
+      [EDITAR-DATOS]     Correo y datos de transferencia
+      [EDITAR-REDES]     Redes sociales y plataformas de apuntes
+      [EDITAR-APUNTES]   Asignaturas, unidades y apuntes
+      [EDITAR-VIDEO]     Video de YouTube destacado
+    ==============================================================
+  -->
+
   <style>
+    /* ===== [EDITAR-COLORES] Paleta extraída del logo Thu'um Digital ===== */
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-light: #283548;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --success: #22c55e;
-      --border: #334155;
-      --radius: 12px;
+      --navy: #16202a;        /* acero oscuro del contorno del dragón y letras */
+      --slate: #2c3b4b;       /* gris pizarra metálico de "Thu'um" */
+      --blue: #0284c7;        /* azul cian profundo (botones y enlaces legibles) */
+      --sky: #06b6d4;         /* cian eléctrico principal */
+      --cyan: #22d3ee;        /* brillo neón de las runas y "DIGITAL" */
+      --sun: #ffb703;         /* amarillo dorado de los cuernos (botones de compra) */
+      --emerald: #059669;     /* verde circuito de la armadura (precios) */
+      --coral: #10b981;       /* verde esmeralda para recursos gratuitos */
+
+      /* --- FONDOS Y SUPERFICIES ACTUALIZADOS (Acero / Piedra Neutro) --- */
+      --bg: #e6eaee;          /* gris acero claro neutro */
+      --surface: #f4f6f8;     /* blanco humo / plata suave para tarjetas */
+      --surface-soft: #dce2e8;/* gris piedra suave para cajas internas */
+      --text: #16202a;        /* texto principal */
+      --muted: #4b5d70;       /* texto secundario acero */
+      --border: #c5ced6;      /* borde gris metálico sutil */
+      --shadow: 0 10px 28px rgba(22, 32, 42, 0.10);
+      --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    /* ===== Estilos base ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
+      background-image: radial-gradient(rgba(44, 59, 75, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text);
       line-height: 1.6;
     }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 34px 0; scroll-margin-top: 16px; }
+    h2 { font-size: 1.65rem; letter-spacing: -0.3px; margin-bottom: 6px; color: var(--navy); }
+    .section-desc { color: var(--muted); margin-bottom: 22px; font-size: 0.98rem; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header / Hero */
+    /* ===== Encabezado superior: acero metálico + brillo cian del logo ===== */
     header {
-      padding: 48px 0 36px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(125deg, var(--navy) 0%, var(--slate) 52%, #0e7490 100%);
+      color: #fff;
+      padding: 24px 0;
+      border-bottom: 4px solid var(--cyan);
+      box-shadow: 0 6px 24px rgba(22, 32, 42, 0.22);
     }
-
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 2.3rem;
-      letter-spacing: -0.5px;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 24px;
-      font-size: 1.05rem;
-    }
-
-    .hero-links {
+    .header-row {
       display: flex;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-box {
+      height: 74px;
+      min-width: 74px;
+      max-width: 240px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--cyan);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .logo-box img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-box svg {
+      width: 58px;
+      height: 58px;
+      display: block;
+    }
+    .brand h1 {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 2.15rem;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+    }
+    .brand h1 span {
+      color: var(--cyan);
+      text-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+    }
+    .slogan {
+      font-size: 0.96rem;
+      color: #d6edf5;
+      margin-top: 4px;
+      font-weight: 500;
     }
 
+    /* Buscador derecho */
+    .search {
+      flex: 1;
+      max-width: 420px;
+      min-width: 260px;
+      display: flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      backdrop-filter: blur(6px);
+    }
+    .search input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: var(--surface);
+    }
+    .search input:focus {
+      outline: 3px solid var(--cyan);
+    }
+
+    /* ===== Botones ===== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, border-color 0.15s ease;
     }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #0f172a;
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
     }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
+    .btn-sun {
+      background: var(--sun);
+      color: #2b1d00;
+      box-shadow: 0 4px 12px rgba(255, 183, 3, 0.28);
     }
-
+    .btn-blue {
+      background: linear-gradient(120deg, var(--slate), var(--blue));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.24);
+    }
     .btn-outline {
-      background-color: transparent;
+      background: var(--surface);
+      color: var(--slate);
       border-color: var(--border);
-      color: var(--text);
     }
-
     .btn-outline:hover {
-      background-color: var(--surface);
-      border-color: var(--muted);
+      border-color: var(--sky);
+      color: var(--blue);
     }
 
-    /* Secciones */
-    section {
-      padding: 42px 0;
+    /* ===== Barra de redes sociales y plataformas (armonizada con logos) ===== */
+    .links-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      box-shadow: 0 4px 14px rgba(22, 32, 42, 0.05);
     }
-
-    .section-title {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 28px;
     }
-
-    .section-desc {
+    .link-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .link-group strong {
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 24px;
-      font-size: 0.95rem;
+      margin-right: 4px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    a.pill:hover {
+      transform: translateY(-2px);
+      background: var(--surface);
+      border-color: var(--sky);
+    }
+    .pill.soon {
+      opacity: 0.68;
+      color: var(--muted);
     }
 
-    /* Filtros */
+    /* ===== Descripción general y formato ===== */
+    .about {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--sky);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .about-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .badge-info {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--slate);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .feature {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+    .feature strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 3px;
+      font-size: 0.96rem;
+    }
+
+    /* ===== Catálogo: Asignatura > Unidad > Apuntes ===== */
     .filters {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
-
     .filter-btn {
       background: var(--surface);
       color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
+      border: 2px solid var(--border);
+      padding: 8px 16px;
       border-radius: 999px;
+      font: inherit;
       font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.15s ease;
     }
-
-    .filter-btn.active,
     .filter-btn:hover {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
+      border-color: var(--sky);
+      color: var(--blue);
+    }
+    .filter-btn.active {
+      background: linear-gradient(120deg, var(--slate), var(--blue));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+    .result-info {
+      color: var(--blue);
       font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
     }
 
-    /* Grid de Apuntes */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
+    .subject {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 8px solid var(--accent, var(--sky));
       border-radius: var(--radius);
       padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .subject-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .subject-header h3 {
+      font-size: 1.38rem;
+      color: var(--navy);
+    }
+    .subject-count {
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--slate);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    details {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.03rem;
+      padding: 4px 0;
+      color: var(--slate);
+      list-style-position: inside;
+    }
+    summary:hover { color: var(--blue); }
+    .count {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-left: 4px;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 10px 4px 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+      padding-top: 14px;
+    }
+    .card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-
     .card:hover {
       transform: translateY(-3px);
-      border-color: var(--accent);
+      border-color: var(--sky);
+      box-shadow: 0 10px 22px rgba(22, 32, 42, 0.12);
     }
+    .card h4 { font-size: 1.08rem; line-height: 1.35; color: var(--navy); }
+    .card p { color: var(--muted); font-size: 0.9rem; flex: 1; }
 
-    .card-tag {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 8px;
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--slate);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
     }
-
-    .card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
+    .tag:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
 
     .card-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-
-    .price {
-      font-weight: 700;
-      color: var(--success);
-      font-size: 1.05rem;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    .card-actions .btn {
-      flex: 1;
-      padding: 9px 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
       font-size: 0.88rem;
+      color: var(--muted);
     }
+    .price {
+      color: var(--emerald);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .card-actions { display: flex; gap: 8px; }
+    .card-actions .btn { flex: 1; padding: 9px 12px; font-size: 0.88rem; }
 
-    /* Videos */
+    /* ===== Video y pasos ===== */
     .video-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 55%, #0e7490 100%);
+      color: #fff;
       border-radius: var(--radius);
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 8px;
-      background: #000;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* Cómo comprar / Contacto */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-
-    .step-num {
-      display: inline-block;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    .step-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    footer a {
-      color: var(--accent);
-    }
-
-    @media (max-width: 768px) {
-      h1 {
-        font-size: 1.9rem;
-      }
-      .video-box {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ENCABEZADO PRINCIPAL -->
-  <header>
-    <div class="container">
-      <span class="badge">Ingeniería · Apuntes · Ejercicios Resueltos</span>
-      <h1>Thu'um Digital</h1>
-      <p class="subtitle">
-        Resúmenes claros, formularios y ejercicios paso a paso para pasar tus ramos sin perder horas descifrando materia.
-      </p>
-      <div class="hero-links">
-        <a href="#catalogo" class="btn btn-primary">Ver Apuntes</a>
-        <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener" class="btn btn-outline">Canal de YouTube</a>
-        <a href="mailto:elthuumdigital.cl@gmail.com" class="btn btn-outline">Contacto</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- CATÁLOGO DE APUNTES -->
-  <section id="catalogo">
-    <div class="container">
-      <h2 class="section-title">Catálogo de Material</h2>
-      <p class="section-desc">Filtra por ramo, revisa la muestra gratuita o solicita el pack completo.</p>
-
-      <!-- Botones de filtro -->
-      <div class="filters">
-        <button class="filter-btn active" onclick="filtrar('todos', this)">Todos</button>
-        <button class="filter-btn" onclick="filtrar('potencia', this)">Electrónica de Potencia</button>
-        <button class="filter-btn" onclick="filtrar('modulacion', this)">Modulación Lineal</button>
-        <button class="filter-btn" onclick="filtrar('otros', this)">Formularios / Packs</button>
-      </div>
-
-      <!-- Tarjetas de productos -->
-      <div class="grid" id="grid-productos">
-
-        <!-- Producto 1 -->
-        <article class="card" data-cat="potencia">
-          <div>
-            <div class="card-tag">Electrónica de Potencia</div>
-            <h3>Análisis de Ejercicios Resueltos</h3>
-            <p>Desarrollo paso a paso de rectificadores, convertidores y análisis de ondas con explicaciones claras.</p>
-          </div>
-          <div>
-            <div class="card-meta">
-              <span>PDF Completo</span>
-              <span class="price">$3.000 CLP</span>
-            </div>
-            <div class="card-actions">
-              <!-- Cambia el # por tu enlace de Wuolah / StuDocu / Google Drive -->
-              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
-              <!-- Cambia el enlace por tu Payhip, link de pago o mailto -->
-              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Apunte%20Electronica%20de%20Potencia" class="btn btn-primary">Obtener</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Producto 2 -->
-        <article class="card" data-cat="potencia">
-          <div>
-            <div class="card-tag">Electrónica de Potencia</div>
-            <h3>Resumen + Formulario Unidad 1</h3>
-            <p>Síntesis directa de ecuaciones clave, topologías y criterios de diseño listos para estudiar.</p>
-          </div>
-          <div>
-            <div class="card-meta">
-              <span>PDF Resumen</span>
-              <span class="price">$2.000 CLP</span>
-            </div>
-            <div class="card-actions">
-              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
-              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Formulario%20Potencia" class="btn btn-primary">Obtener</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Producto 3 -->
-        <article class="card" data-cat="modulacion">
-          <div>
-            <div class="card-tag">Modulación Lineal</div>
-            <h3>Guía AM, DSB-SC y SSB</h3>
-            <p>Conceptos esenciales, espectros en frecuencia, índice de modulación y ejercicios típicos de certamen.</p>
-          </div>
-          <div>
-            <div class="card-meta">
-              <span>PDF Completo</span>
-              <span class="price">$2.500 CLP</span>
-            </div>
-            <div class="card-actions">
-              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
-              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Guia%20Modulacion%20Lineal" class="btn btn-primary">Obtener</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Producto 4 (Ejemplo gratuito / gancho) -->
-        <article class="card" data-cat="otros">
-          <div>
-            <div class="card-tag">Recurso Gratuito</div>
-            <h3>Formulario Base de Estudio</h3>
-            <p>Material de apoyo gratuito para que conozcas el formato y calidad de los apuntes de Thu'um Digital.</p>
-          </div>
-          <div>
-            <div class="card-meta">
-              <span>Descarga libre</span>
-              <span class="price">Gratis</span>
-            </div>
-            <div class="card-actions">
-              <a href="#" class="btn btn-primary" target="_blank" rel="noopener">Descargar</a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SECCIÓN YOUTUBE -->
-  <section id="videos">
-    <div class="container">
-      <div class="video-box">
-        <div>
-          <span class="badge">YouTube · @thuumdigital</span>
-          <h2 class="section-title">Aprende con videos cortos y directos</h2>
-          <p class="section-desc">
-            Complementa los apuntes con explicaciones paso a paso en video. Reemplaza el video de ejemplo por el enlace de uno de tus videos reales.
-          </p>
-          <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener" class="btn btn-primary">
-            Ir al canal de YouTube
-          </a>
-        </div>
-        <div class="video-wrapper">
-          <!-- Reemplaza VIDEO_ID por el ID real de tu video de YouTube (lo que va después de v= ) -->
-          <iframe 
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
-            title="Video de Thu'um Digital" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CÓMO OBTENER EL MATERIAL -->
-  <section id="como-funciona">
-    <div class="container">
-      <h2 class="section-title">¿Cómo adquirir un apunte completo?</h2>
-      <p class="section-desc">Proceso rápido y directo.</p>
-
-      <div class="steps">
-        <div class="step-card">
-          <span class="step-num">01 · Elige</span>
-          <h3>Selecciona tu ramo</h3>
-          <p>Revisa la muestra gratuita o escoge el apunte o pack que necesitas para tu certamen.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">02 · Solicita</span>
-          <h3>Escríbenos o paga</h3>
-          <p>Haz clic en "Obtener" para ir al enlace de pago o enviar un correo directo.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">03 · Descarga</span>
-          <h3>Recibe tu PDF</h3>
-          <p>Te enviamos el archivo completo en alta calidad listo para imprimir o leer en tablet.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PIE DE PÁGINA -->
-  <footer>
-    <div class="container">
-      <p>
-        <strong>Thu'um Digital</strong> · Contacto: 
-        <a href="mailto:elthuumdigital.cl@gmail.com">elthuumdigital.cl@gmail.com</a> · 
-        <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener">@thuumdigital</a>
-      </p>
-    </div>
-  </footer>
-
-  <!-- JS simple para filtrar tarjetas -->
-  <script>
-    function filtrar(categoria, boton) {
-      const botones = document.querySelectorAll('.filter-btn');
-      botones.forEach(b => b.classList.remove('active'));
-      boton.classList.add('active');
-
-      const tarjetas = document.querySelectorAll('.card');
-      tarjetas.forEach(card => {
-        if (categoria === 'todos' || card.dataset.cat === categoria) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thu'um Digital | Apuntes, Guías y Videos</title>
-  <meta name="description" content="Catálogo de apuntes universitarios, ejercicios resueltos y videos de ingeniería por Thu'um Digital." />
-  <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-light: #283548;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --success: #22c55e;
-      --border: #334155;
-      --radius: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header / Hero */
-    header {
-      padding: 48px 0 36px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 2.3rem;
-      letter-spacing: -0.5px;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 24px;
-      font-size: 1.05rem;
-    }
-
-    .hero-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: 0.2s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #0f172a;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      background-color: var(--surface);
-      border-color: var(--muted);
-    }
-
-    /* Secciones */
-    section {
-      padding: 42px 0;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      margin-bottom: 24px;
-      font-size: 0.95rem;
-    }
-
-    /* Filtros */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .filter-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Grid de Apuntes */
-    .grid {
+      padding: 28px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
-
-    .card-tag {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
-
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-
-    .price {
-      font-weight: 700;
-      color: var(--success);
-      font-size: 1.05rem;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    .card-actions .btn {
-      flex: 1;
-      padding: 9px 12px;
-      font-size: 0.88rem;
-    }
-
-    /* Videos */
-    .video-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 24px;
       align-items: center;
+      border: 2px solid rgba(34, 211, 238, 0.35);
+      box-shadow: var(--shadow);
     }
-
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 8px;
+    .video-box h2 { color: #fff; }
+    .video-box .section-desc { color: #d6edf5; }
+    .video-box iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 2px solid var(--cyan);
+      border-radius: 12px;
       background: #000;
     }
 
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* Cómo comprar / Contacto */
     .steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
-
     .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 6px solid var(--sun);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .step-card h3 { margin-bottom: 6px; color: var(--navy); }
+    .step-card p { color: var(--muted); font-size: 0.93rem; }
+
+    /* ===== Ventana emergente "Obtener apunte" ===== */
+    dialog {
+      width: min(520px, 94vw);
+      max-height: 92vh;
+      margin: auto;
+      background: var(--surface);
+      border: 2px solid var(--sky);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 24px;
+      color: var(--text);
+      box-shadow: 0 24px 50px rgba(22, 32, 42, 0.4);
     }
+    dialog::backdrop {
+      background: rgba(22, 32, 42, 0.68);
+      backdrop-filter: blur(3px);
+    }
+    .dialog-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .close {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--slate);
+    }
+    .close:hover { background: var(--border); color: var(--navy); }
 
-    .step-num {
-      display: inline-block;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
+    .summary-box, .transfer {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.93rem;
     }
+    .summary-box { background: var(--surface-soft); border: 1px solid var(--border); }
+    .summary-dest { color: var(--muted); font-size: 0.84rem; margin-top: 4px; }
+    .transfer { background: #f8f2dc; border: 2px dashed var(--sun); }
+    .transfer .btn { margin-top: 10px; padding: 7px 14px; font-size: 0.85rem; }
 
-    .step-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
+    .field { display: block; font-weight: 700; font-size: 0.9rem; margin-top: 10px; }
+    .field input {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
     }
+    .field input:focus { outline: none; border-color: var(--sky); }
+
+    .check { display: flex; gap: 8px; align-items: start; margin: 14px 0; font-size: 0.92rem; }
+    .check input { margin-top: 5px; }
+    .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .note { color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
+      background: var(--navy);
+      color: #cbd5e1;
       text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+      padding: 28px 0;
+      font-size: 0.92rem;
+      border-top: 4px solid var(--cyan);
     }
+    footer a { color: var(--cyan); font-weight: 600; }
 
-    footer a {
-      color: var(--accent);
-    }
-
-    @media (max-width: 768px) {
-      h1 {
-        font-size: 1.9rem;
-      }
-      .video-box {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 640px) {
+      .brand h1 { font-size: 1.75rem; }
+      .logo-box { height: 62px; min-width: 62px; }
+      .search { max-width: none; width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ENCABEZADO PRINCIPAL -->
+  <!-- ==================== ENCABEZADO SUPERIOR ==================== -->
   <header>
-    <div class="container">
-      <span class="badge">Ingeniería · Apuntes · Ejercicios Resueltos</span>
-      <h1>Thu'um Digital</h1>
-      <p class="subtitle">
-        Resúmenes claros, formularios y ejercicios paso a paso para pasar tus ramos sin perder horas descifrando materia.
-      </p>
-      <div class="hero-links">
-        <a href="#catalogo" class="btn btn-primary">Ver Apuntes</a>
-        <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener" class="btn btn-outline">Canal de YouTube</a>
-        <a href="mailto:elthuumdigital.cl@gmail.com" class="btn btn-outline">Contacto</a>
+    <div class="container header-row">
+      <!-- [EDITAR-LOGO]
+           Guarda tu logo (el del guerrero o el banner completo) como "logo.png" en la misma carpeta que este index.html.
+           Mientras no exista "logo.png", se mostrará automáticamente el ícono pixel-art de respaldo. -->
+      <div class="brand">
+        <div class="logo-box">
+          <img
+            src="logo.png"
+            alt="Logo Thu'um Digital"
+            onerror="this.hidden=true; document.getElementById('logo-respaldo').hidden=false;"
+          />
+          <!-- Respaldo pixel-art inspirado en tu mascota si aún no subes logo.png -->
+          <svg id="logo-respaldo" hidden viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect width="16" height="16" fill="#ffffff"/>
+            <!-- Cuernos amarillos -->
+            <rect x="2" y="5" width="2" height="2" fill="#ffb703"/>
+            <rect x="12" y="5" width="2" height="2" fill="#ffb703"/>
+            <!-- Casco gris acero + circuitos cian/verde -->
+            <rect x="5" y="3" width="6" height="4" fill="#64748b"/>
+            <rect x="4" y="4" width="8" height="2" fill="#475569"/>
+            <rect x="5" y="4" width="2" height="1" fill="#22d3ee"/>
+            <rect x="9" y="4" width="2" height="1" fill="#10b981"/>
+            <!-- Cara -->
+            <rect x="5" y="6" width="6" height="3" fill="#f3c69f"/>
+            <rect x="6" y="7" width="1" height="1" fill="#16202a"/>
+            <rect x="9" y="7" width="1" height="1" fill="#16202a"/>
+            <rect x="7" y="8" width="2" height="1" fill="#16202a"/>
+            <!-- Cuerpo + escudo + espada cian -->
+            <rect x="5" y="9" width="6" height="4" fill="#7c4a2d"/>
+            <rect x="7" y="9" width="2" height="3" fill="#10b981"/>
+            <rect x="2" y="10" width="3" height="1" fill="#22d3ee"/>
+            <rect x="10" y="9" width="3" height="3" fill="#8b5a2b"/>
+            <rect x="11" y="10" width="1" height="1" fill="#22d3ee"/>
+            <!-- Botas -->
+            <rect x="5" y="13" width="2" height="2" fill="#16202a"/>
+            <rect x="9" y="13" width="2" height="2" fill="#16202a"/>
+          </svg>
+        </div>
+
+        <div>
+          <h1>Thu'um <span>Digital</span></h1>
+          <p class="slogan">Dale voz a lo que aprendes: crea, comparte y avanza.</p>
+        </div>
       </div>
+
+      <!-- Buscador: filtra al instante por nombre, etiqueta, asignatura o unidad -->
+      <form class="search" id="form-buscar" role="search">
+        <input
+          type="search"
+          id="buscador"
+          placeholder="Buscar apunte o etiqueta (ej: diodos, AM)..."
+          aria-label="Buscar apuntes"
+        />
+        <button class="btn btn-sun" type="submit">Buscar</button>
+      </form>
     </div>
   </header>
 
-  <!-- CATÁLOGO DE APUNTES -->
-  <section id="catalogo">
-    <div class="container">
-      <h2 class="section-title">Catálogo de Material</h2>
-      <p class="section-desc">Filtra por ramo, revisa la muestra gratuita o solicita el pack completo.</p>
-
-      <!-- Botones de filtro -->
-      <div class="filters">
-        <button class="filter-btn active" onclick="filtrar('todos', this)">Todos</button>
-        <button class="filter-btn" onclick="filtrar('potencia', this)">Electrónica de Potencia</button>
-        <button class="filter-btn" onclick="filtrar('modulacion', this)">Modulación Lineal</button>
-        <button class="filter-btn" onclick="filtrar('otros', this)">Formularios / Packs</button>
-      </div>
-
-      <!-- Tarjetas de productos -->
-      <div class="grid" id="grid-productos">
-
-        <!-- Producto 1 -->
-        <article class="card" data-cat="potencia">
-          <div>
-            <div class="card-tag">Electrónica de Potencia</div>
-            <h3>Análisis de Ejercicios Resueltos</h3>
-            <p>Desarrollo paso a paso de rectificadores, convertidores y análisis de ondas con explicaciones claras.</p>
-          </div>
-          <div>
-            <div class="card-meta">
-              <span>PDF Completo</span>
-              <span class="price">$3.000 CLP</span>
-            </div>
-            <div class="card-actions">
-              <!-- Cambia el # por tu enlace de Wuolah / StuDocu / Google Drive -->
-              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
-              <!-- Cambia el enlace por tu Payhip, link de pago o mailto -->
-              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Apunte%20Electronica%20de%20Potencia" class="btn btn-primary">Obtener</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Producto 2 -->
-        <article class="card" data-cat="potencia">
-          <div>
-            <div class="card-tag">Electrónica de Potencia</div>
-            <h3>Resumen + Formulario Unidad 1</h3>
-            <p>Síntesis directa de ecuaciones clave, topologías y criterios de diseño listos para estudiar.</p>
-          </div>
-          <div>
-            <div class="card-meta">
-              <span>PDF Resumen</span>
-              <span class="price">$2.000 CLP</span>
-            </div>
-            <div class="card-actions">
-              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
-              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Formulario%20Potencia" class="btn btn-primary">Obtener</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Producto 3 -->
-        <article class="card" data-cat="modulacion">
-          <div>
-            <div class="card-tag">Modulación Lineal</div>
-            <h3>Guía AM, DSB-SC y SSB</h3>
-            <p>Conceptos esenciales, espectros en frecuencia, índice de modulación y ejercicios típicos de certamen.</p>
-          </div>
-          <div>
-            <div class="card-meta">
-              <span>PDF Completo</span>
-              <span class="price">$2.500 CLP</span>
-            </div>
-            <div class="card-actions">
-              <a href="#" class="btn btn-outline" target="_blank" rel="noopener">Ver muestra</a>
-              <a href="mailto:elthuumdigital.cl@gmail.com?subject=Solicitud%20Guia%20Modulacion%20Lineal" class="btn btn-primary">Obtener</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Producto 4 (Ejemplo gratuito / gancho) -->
-        <article class="card" data-cat="otros">
-          <div>
-            <div class="card-tag">Recurso Gratuito</div>
-            <h3>Formulario Base de Estudio</h3>
-            <p>Material de apoyo gratuito para que conozcas el formato y calidad de los apuntes de Thu'um Digital.</p>
-          </div>
-          <div>
-            <div class="card-meta">
-              <span>Descarga libre</span>
-              <span class="price">Gratis</span>
-            </div>
-            <div class="card-actions">
-              <a href="#" class="btn btn-primary" target="_blank" rel="noopener">Descargar</a>
-            </div>
-          </div>
-        </article>
-
-      </div>
+  <!-- ==================== REDES Y PLATAFORMAS DE APUNTES ==================== -->
+  <nav class="links-bar" aria-label="Redes sociales y plataformas">
+    <div class="container links-row">
+      <div class="link-group" id="redes"><strong>Sígueme:</strong></div>
+      <div class="link-group" id="plataformas"><strong>Mis apuntes también en:</strong></div>
     </div>
-  </section>
+  </nav>
 
-  <!-- SECCIÓN YOUTUBE -->
-  <section id="videos">
-    <div class="container">
-      <div class="video-box">
-        <div>
-          <span class="badge">YouTube · @thuumdigital</span>
-          <h2 class="section-title">Aprende con videos cortos y directos</h2>
-          <p class="section-desc">
-            Complementa los apuntes con explicaciones paso a paso en video. Reemplaza el video de ejemplo por el enlace de uno de tus videos reales.
+  <main>
+    <!-- ==================== DESCRIPCIÓN GENERAL ==================== -->
+    <section>
+      <div class="container">
+        <div class="about">
+          <!-- [EDITAR-TEXTO] -->
+          <div class="about-head">
+            <h2>Apuntes de ingeniería, claros y al grano</h2>
+            <span class="badge-info">Catálogo Oficial · Thu'um Digital</span>
+          </div>
+          <p>
+            En <strong>Thu'um Digital</strong> encontrarás formularios maestros, resúmenes por unidad
+            y ejercicios resueltos paso a paso, pensados para ayudarte a estudiar rápido y llegar con
+            seguridad a tus certámenes. Todo el catálogo está organizado por <strong>asignatura y unidad</strong>,
+            con etiquetas internas para que encuentres lo que necesitas en segundos.
           </p>
-          <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener" class="btn btn-primary">
-            Ir al canal de YouTube
-          </a>
-        </div>
-        <div class="video-wrapper">
-          <!-- Reemplaza VIDEO_ID por el ID real de tu video de YouTube (lo que va después de v= ) -->
-          <iframe 
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
-            title="Video de Thu'um Digital" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-          </iframe>
+          <div class="features">
+            <div class="feature"><strong>📄 Formato PDF limpio</strong>Diagramas nítidos, tablas y cajas de análisis listas para tablet o imprimir.</div>
+            <div class="feature"><strong>🗂️ Asignatura → Unidad</strong>Encuentra cada guía ordenada exactamente como ves el ramo en clases.</div>
+            <div class="feature"><strong>🔎 Búsqueda por etiquetas</strong>Filtra por tema, componente o ecuación desde la barra superior.</div>
+            <div class="feature"><strong>📬 Entrega directa</strong>Verificas tu apunte, transfieres y te lo envío directo a tu correo.</div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CÓMO OBTENER EL MATERIAL -->
-  <section id="como-funciona">
-    <div class="container">
-      <h2 class="section-title">¿Cómo adquirir un apunte completo?</h2>
-      <p class="section-desc">Proceso rápido y directo.</p>
+    <!-- ==================== SECCIÓN 1: CATÁLOGO DE MATERIAL ==================== -->
+    <section id="catalogo">
+      <div class="container">
+        <h2>Catálogo de material</h2>
+        <p class="section-desc">Elige tu asignatura, despliega la unidad y presiona cualquier etiqueta si quieres filtrar por tema.</p>
+        <div class="filters" id="filtros"></div>
+        <p class="result-info" id="info-resultados" aria-live="polite"></p>
+        <div id="lista-catalogo"></div>
+      </div>
+    </section>
 
-      <div class="steps">
-        <div class="step-card">
-          <span class="step-num">01 · Elige</span>
-          <h3>Selecciona tu ramo</h3>
-          <p>Revisa la muestra gratuita o escoge el apunte o pack que necesitas para tu certamen.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">02 · Solicita</span>
-          <h3>Escríbenos o paga</h3>
-          <p>Haz clic en "Obtener" para ir al enlace de pago o enviar un correo directo.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">03 · Descarga</span>
-          <h3>Recibe tu PDF</h3>
-          <p>Te enviamos el archivo completo en alta calidad listo para imprimir o leer en tablet.</p>
+    <!-- ==================== SECCIÓN 2: VIDEOS ==================== -->
+    <section id="videos">
+      <div class="container">
+        <div class="video-box">
+          <div>
+            <h2>Aprende con videos cortos y directos</h2>
+            <p class="section-desc">Complementa los PDF con explicaciones paso a paso y resolución de ejercicios en mi canal de YouTube.</p>
+            <a href="https://www.youtube.com/@ThuumDigital" target="_blank" rel="noopener" class="btn btn-sun">Ir a @ThuumDigital</a>
+          </div>
+          <div id="video" hidden></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PIE DE PÁGINA -->
+    <!-- ==================== SECCIÓN 3: CÓMO OBTENER ==================== -->
+    <section id="como-funciona">
+      <div class="container">
+        <h2>¿Cómo obtener un apunte?</h2>
+        <p class="section-desc">Tres pasos simples y sin rodeos.</p>
+        <div class="steps">
+          <div class="step-card"><h3>1. Elige tu apunte</h3><p>Filtra por asignatura o usa el buscador y presiona "Obtener apunte".</p></div>
+          <div class="step-card"><h3>2. Verifica y transfiere</h3><p>Ingresa tu nombre y correo, revisa que sea el archivo correcto, transfiere y envía el correo con tu comprobante.</p></div>
+          <div class="step-card"><h3>3. Recibe tu PDF</h3><p>Confirmo tu transferencia y adjunto el apunte completo directo a tu correo.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer>
     <div class="container">
-      <p>
-        <strong>Thu'um Digital</strong> · Contacto: 
-        <a href="mailto:elthuumdigital.cl@gmail.com">elthuumdigital.cl@gmail.com</a> · 
-        <a href="https://www.youtube.com/@thuumdigital" target="_blank" rel="noopener">@thuumdigital</a>
-      </p>
+      <strong>Thu'um Digital</strong> · Contacto:
+      <a href="mailto:elthuumdigital.cl@gmail.com">elthuumdigital.cl@gmail.com</a>
     </div>
   </footer>
 
-  <!-- JS simple para filtrar tarjetas -->
-  <script>
-    function filtrar(categoria, boton) {
-      const botones = document.querySelectorAll('.filter-btn');
-      botones.forEach(b => b.classList.remove('active'));
-      boton.classList.add('active');
+  <!-- ==================== VENTANA "OBTENER APUNTE" ==================== -->
+  <dialog id="ventana">
+    <div class="dialog-top">
+      <h2>Solicitar apunte</h2>
+      <button type="button" class="close" id="cerrar" aria-label="Cerrar">×</button>
+    </div>
+    <div class="summary-box" id="resumen"></div>
 
-      const tarjetas = document.querySelectorAll('.card');
-      tarjetas.forEach(card => {
-        if (categoria === 'todos' || card.dataset.cat === categoria) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
+    <form id="form-solicitud">
+      <label class="field">Tu nombre
+        <input type="text" id="nombre" placeholder="Nombre y apellido" required autocomplete="name" />
+      </label>
+      <label class="field">Tu correo (aquí recibirás el PDF)
+        <input type="email" id="correo" placeholder="tu.correo@ejemplo.com" required autocomplete="email" />
+      </label>
+
+      <div class="transfer" id="transferencia">
+        <strong>Datos para transferir</strong>
+        <div id="datos-banco"></div>
+        <button type="button" class="btn btn-outline" id="copiar-banco">Copiar datos de transferencia</button>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" required />
+        <span>Verifiqué que este es el apunte que quiero obtener.</span>
+      </label>
+
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-sun" value="mail">Abrir mi correo</button>
+        <button type="submit" class="btn btn-blue" value="gmail">Usar Gmail web</button>
+        <button type="submit" class="btn btn-outline" value="copiar">Copiar mensaje</button>
+      </div>
+      <p class="note" id="aviso" aria-live="polite">Se abrirá el mensaje ya escrito. Solo debes adjuntar tu comprobante y presionar "Enviar".</p>
+    </form>
+  </dialog>
+
+  <script>
+    /* ==================================================================
+       [EDITAR-DATOS] Correo y datos de transferencia
+       Reemplaza los textos "COMPLETAR". Mientras queden así, la página
+       NO muestra datos bancarios y avisa que se enviarán por correo.
+       OJO: lo que pongas aquí lo puede ver cualquier visitante.
+    ================================================================== */
+    const CORREO = "elthuumdigital.cl@gmail.com";
+    const BANCO = {
+      "Titular": "COMPLETAR",
+      "RUT": "COMPLETAR",
+      "Banco": "COMPLETAR",
+      "Tipo de cuenta": "COMPLETAR",
+      "N° de cuenta": "COMPLETAR",
+      "Correo": CORREO
+    };
+
+    /* ==================================================================
+       [EDITAR-REDES] Tus enlaces reales (sin Payhip).
+       Los íconos se cargan solos desde ICONOS según "icono".
+       Si algún enlace queda vacío (""), aparecerá como "pronto".
+    ================================================================== */
+    const ICONOS = {
+      youtube: `<svg viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="#db2777" stroke="none"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24" fill="#16202a" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V9.5a6.3 6.3 0 1 0 5.4 6.2V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9c-.3 0-.7-.1-1-.2z"/></svg>`,
+      wuolah: `<svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 10L12 9l4.5 8L21 7"/></svg>`,
+      studocu: `<svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>`,
+      stuvia: `<svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      docsity: `<svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`
+    };
+
+    const REDES = [
+      { nombre: "YouTube",   url: "https://www.youtube.com/@ThuumDigital",     icono: "youtube" },
+      { nombre: "Instagram", url: "https://www.instagram.com/thuum_digital/",  icono: "instagram" },
+      { nombre: "TikTok",    url: "https://www.tiktok.com/@thuum.digital",     icono: "tiktok" }
+    ];
+
+    const PLATAFORMAS = [
+      { nombre: "Wuolah",  url: "https://wuolah.com/profile/thuum_digital",                          icono: "wuolah" },
+      { nombre: "Studocu", url: "https://www.studocu.com/cl/user/thuum-digital/76141513",            icono: "studocu" },
+      { nombre: "Stuvia",  url: "https://www.stuvia.com/user/thuumdigital",                          icono: "stuvia" },
+      { nombre: "Docsity", url: "https://www.docsity.com/es/usuarios/perfil/Thuum_Digital/home/",    icono: "docsity" }
+    ];
+
+    /* [EDITAR-VIDEO] ID de tu video de YouTube (lo que va después de v=). Vacío = oculto. */
+    const VIDEO_ID = "";
+
+    /* ==================================================================
+       [EDITAR-APUNTES]
+       1) ASIGNATURAS: cada una con su color (combinado con el logo) y sus unidades.
+       2) APUNTES: copia un bloque { ... }, pégalo y cambia los datos.
+          - "asignatura" y "unidad" deben escribirse IGUAL que en ASIGNATURAS.
+          - precio: 0 significa gratis.
+          - muestra: enlace a la vista previa en Studocu/Wuolah/Drive ("" = sin botón).
+          - descarga: solo para apuntes gratis (enlace directo al PDF).
+    ================================================================== */
+    const ASIGNATURAS = [
+      {
+        nombre: "Electrónica de Potencia",
+        color: "#0284c7",
+        unidades: ["Diodos rectificadores", "Tiristores", "Conmutación", "Inversores"]
+      },
+      {
+        nombre: "Telecomunicaciones y Protocolos",
+        color: "#06b6d4",
+        unidades: ["Modulación lineal", "Protocolos"]
+      },
+      {
+        nombre: "Recursos gratuitos",
+        color: "#10b981",
+        unidades: ["Formularios"]
+      }
+    ];
+
+    const APUNTES = [
+      {
+        titulo: "Análisis de Ejercicios Resueltos",
+        asignatura: "Electrónica de Potencia",
+        unidad: "Diodos rectificadores",
+        descripcion: "Desarrollo paso a paso de rectificadores, modos de conducción y análisis de formas de onda.",
+        etiquetas: ["rectificadores", "diodos", "modos", "ejercicios"],
+        formato: "PDF completo",
+        precio: 3000,
+        muestra: "",
+        descarga: ""
+      },
+      {
+        titulo: "Resumen + Formulario Unidad 1",
+        asignatura: "Electrónica de Potencia",
+        unidad: "Diodos rectificadores",
+        descripcion: "Ecuaciones clave, topologías, voltajes promedio/RMS y criterios de diseño listos para certamen.",
+        etiquetas: ["formulario", "resumen", "topologías", "rms"],
+        formato: "PDF resumen",
+        precio: 2000,
+        muestra: "",
+        descarga: ""
+      },
+      {
+        titulo: "Formulario Maestro: Modulación Lineal (Unidad 1)",
+        asignatura: "Telecomunicaciones y Protocolos",
+        unidad: "Modulación lineal",
+        descripcion: "Guía completa de DSB-SC, AM convencional, SSB, VSB, FDM y relación señal a ruido (SNR).",
+        etiquetas: ["AM", "DSB-SC", "SSB", "VSB", "FDM", "SNR", "EIE420"],
+        formato: "PDF completo",
+        precio: 2500,
+        muestra: "",
+        descarga: ""
+      },
+      {
+        titulo: "Formulario Base de Estudio",
+        asignatura: "Recursos gratuitos",
+        unidad: "Formularios",
+        descripcion: "Material gratuito para que conozcas el estilo visual, colores y estructura de Thu'um Digital.",
+        etiquetas: ["gratis", "formulario", "muestra"],
+        formato: "Descarga libre",
+        precio: 0,
+        muestra: "",
+        descarga: ""
+      }
+    ];
+
+    /* ==================================================================
+       De aquí hacia abajo es la lógica. Normalmente no necesitas tocarla.
+    ================================================================== */
+    const $ = id => document.getElementById(id);
+
+    function crear(tipo, clase, texto) {
+      const el = document.createElement(tipo);
+      if (clase) el.className = clase;
+      if (texto) el.textContent = texto;
+      return el;
+    }
+
+    function enlace(texto, url, clase) {
+      const a = crear("a", clase, texto);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      return a;
+    }
+
+    const precioTexto = p => p === 0 ? "Gratis" : "$" + p.toLocaleString("es-CL") + " CLP";
+    const normalizar = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+    /* ----- Redes sociales y plataformas con logo SVG ----- */
+    function pintarEnlaces(id, lista) {
+      lista.forEach(r => {
+        const el = r.url
+          ? enlace("", r.url, "pill")
+          : crear("span", "pill soon", "");
+        if (r.icono && ICONOS[r.icono]) el.innerHTML = ICONOS[r.icono];
+        el.append(crear("span", "", r.url ? r.nombre : r.nombre + " · pronto"));
+        $(id).append(el);
       });
     }
+
+    /* ----- Catálogo y buscador ----- */
+    let filtroActual = "Todos";
+
+    function crearTarjeta(apunte) {
+      const card = crear("article", "card");
+      card.append(crear("h4", "", apunte.titulo), crear("p", "", apunte.descripcion));
+
+      const tags = crear("div", "tags");
+      apunte.etiquetas.forEach(e => {
+        const b = crear("button", "tag", "#" + e);
+        b.type = "button";
+        b.title = "Buscar por etiqueta #" + e;
+        b.onclick = () => {
+          $("buscador").value = e;
+          pintarCatalogo();
+          $("catalogo").scrollIntoView();
+        };
+        tags.append(b);
+      });
+
+      const meta = crear("div", "card-meta");
+      meta.append(
+        crear("span", "", apunte.formato),
+        crear("span", "price", precioTexto(apunte.precio))
+      );
+
+      const acciones = crear("div", "card-actions");
+      if (apunte.muestra) {
+        acciones.append(enlace("Ver muestra", apunte.muestra, "btn btn-outline"));
+      }
+      if (apunte.precio === 0 && apunte.descarga) {
+        acciones.append(enlace("Descargar", apunte.descarga, "btn btn-sun"));
+      } else {
+        const b = crear("button", "btn btn-sun", "Obtener apunte");
+        b.type = "button";
+        b.onclick = () => abrirSolicitud(apunte);
+        acciones.append(b);
+      }
+
+      card.append(tags, meta, acciones);
+      return card;
+    }
+
+    function pintarCatalogo() {
+      const palabras = normalizar($("buscador").value).split(/\s+/).filter(Boolean);
+      const buscando = palabras.length > 0;
+      const contenedor = $("lista-catalogo");
+      contenedor.replaceChildren();
+      let total = 0;
+
+      ASIGNATURAS.forEach(asig => {
+        if (!buscando && filtroActual !== "Todos" && filtroActual !== asig.nombre) return;
+
+        const bloque = crear("div", "subject");
+        bloque.style.setProperty("--accent", asig.color);
+
+        const cabecera = crear("div", "subject-header");
+        cabecera.append(crear("h3", "", asig.nombre));
+        const badgeCant = crear("span", "subject-count");
+        cabecera.append(badgeCant);
+        bloque.append(cabecera);
+
+        let enAsignatura = 0;
+
+        asig.unidades.forEach(unidad => {
+          const lista = APUNTES.filter(a => {
+            if (a.asignatura !== asig.nombre || a.unidad !== unidad) return false;
+            const texto = normalizar([a.titulo, a.asignatura, a.unidad, a.descripcion, ...a.etiquetas].join(" "));
+            return palabras.every(p => texto.includes(p));
+          });
+          if (buscando && lista.length === 0) return;
+
+          const det = crear("details");
+          det.open = lista.length > 0;
+          const sum = crear("summary", "", unidad + " ");
+          sum.append(crear("span", "count", "(" + lista.length + ")"));
+          det.append(sum);
+
+          if (lista.length) {
+            const grid = crear("div", "grid");
+            lista.forEach(a => grid.append(crearTarjeta(a)));
+            det.append(grid);
+          } else {
+            det.append(crear("p", "empty", "Próximamente habrá apuntes de esta unidad."));
+          }
+          bloque.append(det);
+          enAsignatura += lista.length;
+        });
+
+        badgeCant.textContent = enAsignatura + (enAsignatura === 1 ? " apunte" : " apuntes");
+        total += enAsignatura;
+        if (!buscando || enAsignatura) contenedor.append(bloque);
+      });
+
+      $("filtros").hidden = buscando;
+      $("info-resultados").textContent = !buscando
+        ? ""
+        : total
+          ? "Mostrando " + total + " apunte(s) coincidente(s) con tu búsqueda."
+          : "No hay coincidencias. Prueba con otra palabra o etiqueta.";
+    }
+
+    function pintarFiltros() {
+      ["Todos", ...ASIGNATURAS.map(a => a.nombre)].forEach(nombre => {
+        const b = crear("button", "filter-btn" + (nombre === "Todos" ? " active" : ""), nombre);
+        b.type = "button";
+        b.onclick = () => {
+          filtroActual = nombre;
+          document.querySelectorAll(".filter-btn").forEach(x => x.classList.toggle("active", x === b));
+          pintarCatalogo();
+        };
+        $("filtros").append(b);
+      });
+    }
+
+    $("buscador").addEventListener("input", pintarCatalogo);
+    $("form-buscar").addEventListener("submit", e => {
+      e.preventDefault();
+      pintarCatalogo();
+      $("catalogo").scrollIntoView();
+    });
+
+    /* ----- Solicitud de apunte (correo automático + transferencia) ----- */
+    let seleccionado = null;
+    const bancoListo = !Object.values(BANCO).includes("COMPLETAR");
+    const textoBanco = Object.entries(BANCO).map(([k, v]) => k + ": " + v).join("\n");
+
+    function abrirSolicitud(apunte) {
+      seleccionado = apunte;
+      $("resumen").replaceChildren(
+        crear("strong", "", apunte.titulo),
+        crear("div", "", apunte.asignatura + " · " + apunte.unidad),
+        crear("div", "price", precioTexto(apunte.precio)),
+        crear("div", "summary-dest", "Se enviará a: " + CORREO)
+      );
+      $("transferencia").hidden = apunte.precio === 0;
+      $("aviso").textContent = apunte.precio === 0
+        ? 'Se abrirá el mensaje ya escrito hacia ' + CORREO + '. Solo debes presionar "Enviar".'
+        : 'Realiza la transferencia, adjunta el comprobante al correo hacia ' + CORREO + ' y presiona "Enviar".';
+      $("ventana").showModal();
+    }
+
+    function pintarBanco() {
+      const caja = $("datos-banco");
+      if (!bancoListo) {
+        caja.textContent = "Envía tu solicitud y te responderé con los datos de transferencia.";
+        $("copiar-banco").hidden = true;
+        return;
+      }
+      Object.entries(BANCO).forEach(([k, v]) => caja.append(crear("div", "", k + ": " + v)));
+    }
+
+    async function copiar(texto, mensajeOk) {
+      try {
+        await navigator.clipboard.writeText(texto);
+        $("aviso").textContent = mensajeOk;
+      } catch {
+        window.prompt("Copia este texto:", texto);
+      }
+    }
+
+    $("form-solicitud").addEventListener("submit", e => {
+      e.preventDefault();
+      const gratis = seleccionado.precio === 0;
+      const asunto = "Quiero obtener un apunte: " + seleccionado.titulo;
+      const cuerpo = [
+        "Hola Thu'um Digital, quiero obtener un apunte.",
+        "",
+        "Nombre: " + $("nombre").value.trim(),
+        "Correo: " + $("correo").value.trim(),
+        "",
+        "Apunte seleccionado: " + seleccionado.titulo,
+        "Asignatura: " + seleccionado.asignatura,
+        "Unidad: " + seleccionado.unidad,
+        "Valor: " + precioTexto(seleccionado.precio),
+        "",
+        gratis
+          ? "Quedo atento/a al archivo. ¡Gracias!"
+          : bancoListo
+            ? "Adjunto mi comprobante de transferencia para recibir el PDF."
+            : "Quedo atento/a a los datos de transferencia para realizar el pago."
+      ].join("\n");
+
+      const via = e.submitter ? e.submitter.value : "mail";
+      const q = encodeURIComponent;
+      if (via === "gmail") {
+        window.open(
+          "https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=" + q(CORREO) + "&su=" + q(asunto) + "&body=" + q(cuerpo),
+          "_blank",
+          "noopener"
+        );
+      } else if (via === "copiar") {
+        copiar(
+          "Para: " + CORREO + "\nAsunto: " + asunto + "\n\n" + cuerpo,
+          "Mensaje copiado. Pégalo en tu correo y envíalo a " + CORREO + "."
+        );
+      } else {
+        window.location.href = "mailto:" + CORREO + "?subject=" + q(asunto) + "&body=" + q(cuerpo);
+      }
+    });
+
+    $("copiar-banco").onclick = () => copiar(textoBanco, "Datos de transferencia copiados al portapapeles.");
+    $("cerrar").onclick = () => $("ventana").close();
+
+    /* ----- Video destacado ----- */
+    if (VIDEO_ID) {
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube.com/embed/" + VIDEO_ID;
+      f.title = "Video de Thu'um Digital";
+      f.allowFullscreen = true;
+      $("video").append(f);
+      $("video").hidden = false;
+    }
+
+    /* ----- Inicialización ----- */
+    pintarEnlaces("redes", REDES);
+    pintarEnlaces("plataformas", PLATAFORMAS);
+    pintarFiltros();
+    pintarCatalogo();
+    pintarBanco();
   </script>
 </body>
 </html>
